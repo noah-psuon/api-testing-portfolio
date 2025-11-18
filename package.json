@@ -1,0 +1,27 @@
+{
+  "name": "api-testing-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:smoke": "newman run postman/collections/restful-api.postman_collection.json --folder \"0 - Health & Smoke\" -e postman/environments/staging.postman_environment.json",
+    "test:regression": "newman run postman/collections/restful-api.postman_collection.json -e postman/environments/staging.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/regression-report.html",
+    "test:perf-lite": "newman run postman/collections/restful-api.postman_collection.json --folder \"5 - Performance Sanity\" -e postman/environments/staging.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/perf-lite.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noah-psuon/api-testing-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/noah-psuon/api-testing-portfolio/issues"
+  },
+  "homepage": "https://github.com/noah-psuon/api-testing-portfolio#readme",
+  "devDependencies": {
+    "newman": "^6.2.0",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
